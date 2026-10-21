@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "docusaurus": "docusaurus",
-    "start": "PORT=2001 TYPEDOC_WATCH=true docusaurus start",
-    "build": "docusaurus build",
+    "start": "node init && PORT=2001 TYPEDOC_WATCH=true docusaurus start",
+    "build": "node init && docusaurus build",
     "swizzle": "docusaurus swizzle",
     "clear": "docusaurus clear",
     "serve": "PORT=2000 docusaurus serve",
