@@ -101,8 +101,9 @@ export function rangeContainsModifiers(
   );
 
   if (functionMatchers.length) {
-    let date = range.from;
-    const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
+    const distance = dateLib.differenceInCalendarDays(range.to, range.from);
+    let date = distance < 0 ? range.to : range.from;
+    const totalDays = Math.abs(distance);
 
     for (let i = 0; i <= totalDays; i++) {
       if (functionMatchers.some((matcher) => matcher(date))) {
