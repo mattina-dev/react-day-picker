@@ -18,11 +18,11 @@ export function rangeContainsDayOfWeek(
   dateLib: DateLib = defaultDateLib,
 ) {
   const dayOfWeekArr = !Array.isArray(dayOfWeek) ? [dayOfWeek] : dayOfWeek;
-  let date = range.from;
-  const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
+  const distance = dateLib.differenceInCalendarDays(range.to, range.from);
+  let date = distance < 0 ? range.to : range.from;
 
   // iterate at maximum one week or the total days if the range is shorter than one week
-  const totalDaysLimit = Math.min(totalDays, 6);
+  const totalDaysLimit = Math.min(Math.abs(distance), 6);
   for (let i = 0; i <= totalDaysLimit; i++) {
     if (dayOfWeekArr.includes(date.getDay())) {
       return true;

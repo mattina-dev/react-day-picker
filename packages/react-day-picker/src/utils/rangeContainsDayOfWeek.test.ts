@@ -29,6 +29,7 @@ describe("should return true", () => {
     [{ from: sunday, to: saturday }, 0],
     [{ from: monday, to: friday }, 1],
     [{ from: monday, to: friday }, 2],
+    [{ from: friday, to: monday }, 2],
     [{ from: monday, to: friday }, 3],
     [{ from: monday, to: friday }, 4],
     [{ from: monday, to: friday }, 5],

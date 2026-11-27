@@ -7,11 +7,11 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "pnpm clean:dist && pnpm build:react-day-picker && pnpm build:packages",
-    "build:react-day-picker": "pnpm --filter react-day-picker build",
-    "build:packages": "pnpm build:daypicker-react && pnpm build:calendar-packages",
-    "build:daypicker-react": "pnpm --filter @daypicker/react build",
-    "build:calendar-packages": "pnpm -r --filter \"@daypicker/*\" --filter \"!@daypicker/react\" build",
+    "build": "node init && pnpm clean:dist && pnpm build:react-day-picker && pnpm build:packages",
+    "build:react-day-picker": "node init && pnpm --filter react-day-picker build",
+    "build:packages": "node init && pnpm build:daypicker-react && pnpm build:calendar-packages",
+    "build:daypicker-react": "node init && pnpm --filter @daypicker/react build",
+    "build:calendar-packages": "node init && pnpm -r --filter \"@daypicker/*\" --filter \"!@daypicker/react\" build",
     "clean:dist": "rm -rf packages/*/dist",
     "format": "prettier -w \"**/*.{md,mdx,ts,tsx}\"",
     "lint": "biome check",

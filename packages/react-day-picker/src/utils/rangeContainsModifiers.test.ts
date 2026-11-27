@@ -228,3 +228,21 @@ describe("when the matcher is a function", () => {
     expect(result).toBe(false);
   });
 });
+
+describe("when the range endpoints are reversed", () => {
+  const reversedRange = { from: saturday, to: monday };
+
+  test("should match a day of the week inside the range", () => {
+    expect(
+      rangeContainsModifiers(reversedRange, { dayOfWeek: tuesday.getDay() }),
+    ).toBe(true);
+  });
+
+  test("should evaluate function matchers inside the range", () => {
+    expect(
+      rangeContainsModifiers(reversedRange, (date) =>
+        defaultDateLib.isSameDay(date, wednesday),
+      ),
+    ).toBe(true);
+  });
+});
